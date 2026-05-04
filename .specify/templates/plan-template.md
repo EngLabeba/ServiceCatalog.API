@@ -31,7 +31,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Verify against `.specify/memory/constitution.md` (ServiceCatalog.API Constitution):
+
+- **I. Clean Architecture**: Layering respected; no unjustified host→Infrastructure shortcuts.
+- **II. API contracts**: Versioning strategy stated; FluentValidation on inputs; Problem Details for
+  failures.
+- **III. Persistence**: PostgreSQL migrations path defined; schema aligns with data-model/spec.
+- **IV. Observability**: Structured logging; audit stores only if spec/plan include them and
+  async behavior documented when applicable.
+- **V. Simplicity**: No MediatR; explicit dispatcher/handlers for use cases.
+
+If any gate fails, fix the spec/plan or document justified violation in **Complexity Tracking**
+below before Phase 0 research.
 
 ## Project Structure
 

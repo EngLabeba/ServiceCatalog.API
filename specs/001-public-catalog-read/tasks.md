@@ -18,13 +18,13 @@
 
 **Purpose**: Clean Architecture layout under `src/` and test host per `plan.md`.
 
-- [ ] T001 [P] Create `src/ServiceCatalog.Domain/ServiceCatalog.Domain.csproj` targeting `net10.0` with nullable reference types enabled
-- [ ] T002 [P] Create `src/ServiceCatalog.Application/ServiceCatalog.Application.csproj` referencing Domain; add NuGet packages `FluentValidation`, `FluentValidation.DependencyInjectionExtensions`, `Microsoft.Extensions.DependencyInjection.Abstractions`
-- [ ] T003 [P] Create `src/ServiceCatalog.Infrastructure/ServiceCatalog.Infrastructure.csproj` referencing Application and Domain; add `Microsoft.EntityFrameworkCore`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `Microsoft.EntityFrameworkCore.Design`
-- [ ] T004 Scaffold `src/ServiceCatalog.API/` ASP.NET Core Web SDK project and copy `Program.cs`, `appsettings.json`, `appsettings.Development.json`, `Properties/launchSettings.json` from legacy `ServiceCatalog.API/` into `src/ServiceCatalog.API/`
-- [ ] T005 Add project references in `src/ServiceCatalog.API/ServiceCatalog.API.csproj` to Application and Infrastructure; update `ServiceCatalog.API.slnx` to include Domain, Application, Infrastructure, API under `src/`, and new test projects under `tests/`
-- [ ] T006 [P] Create `tests/ServiceCatalog.API.IntegrationTests/ServiceCatalog.API.IntegrationTests.csproj` with `Microsoft.NET.Sdk`, `xunit`, `xunit.runner.visualstudio`, `Microsoft.AspNetCore.Mvc.Testing`, and `Testcontainers.PostgreSql` (or document fallback to shared dev PostgreSQL in test `README` snippet)
-- [ ] T007 Remove legacy root folder `ServiceCatalog.API/` (old template project) after `dotnet build` succeeds for the new `src/ServiceCatalog.API` layout and solution opens cleanly in IDE
+- [X] T001 [P] Create `src/ServiceCatalog.Domain/ServiceCatalog.Domain.csproj` targeting `net10.0` with nullable reference types enabled
+- [X] T002 [P] Create `src/ServiceCatalog.Application/ServiceCatalog.Application.csproj` referencing Domain; add NuGet packages `FluentValidation`, `FluentValidation.DependencyInjectionExtensions`, `Microsoft.Extensions.DependencyInjection.Abstractions`
+- [X] T003 [P] Create `src/ServiceCatalog.Infrastructure/ServiceCatalog.Infrastructure.csproj` referencing Application and Domain; add `Microsoft.EntityFrameworkCore`, `Npgsql.EntityFrameworkCore.PostgreSQL`, `Microsoft.EntityFrameworkCore.Design`
+- [X] T004 Scaffold `src/ServiceCatalog.API/` ASP.NET Core Web SDK project and copy `Program.cs`, `appsettings.json`, `appsettings.Development.json`, `Properties/launchSettings.json` from legacy `ServiceCatalog.API/` into `src/ServiceCatalog.API/`
+- [X] T005 Add project references in `src/ServiceCatalog.API/ServiceCatalog.API.csproj` to Application and Infrastructure; update `ServiceCatalog.API.slnx` to include Domain, Application, Infrastructure, API under `src/`, and new test projects under `tests/`
+- [X] T006 [P] Create `tests/ServiceCatalog.API.IntegrationTests/ServiceCatalog.API.IntegrationTests.csproj` with `Microsoft.NET.Sdk`, `xunit`, `xunit.runner.visualstudio`, `Microsoft.AspNetCore.Mvc.Testing`, and `Testcontainers.PostgreSql` (or document fallback to shared dev PostgreSQL in test `README` snippet)
+- [X] T007 Remove legacy root folder `ServiceCatalog.API/` (old template project) after `dotnet build` succeeds for the new `src/ServiceCatalog.API` layout and solution opens cleanly in IDE
 
 **Checkpoint**: `dotnet build` at repo root succeeds.
 
@@ -36,16 +36,16 @@
 
 **⚠️ CRITICAL**: No `[USn]` work until this phase completes.
 
-- [ ] T008 Add `IRequest`, `IRequestHandler`, `IRequestDispatcher`, and `RequestDispatcher` implementations under `src/ServiceCatalog.Application/Common/Dispatching/`
-- [ ] T009 Add validation decorator (FluentValidation for requests) under `src/ServiceCatalog.Application/Common/Behaviors/` and register pipeline in `src/ServiceCatalog.Application/DependencyInjection.cs`
-- [ ] T010 Configure Serilog ASP.NET Core hosting + request logging in `src/ServiceCatalog.API/Program.cs` per `plan.md`
-- [ ] T011 Configure `AddProblemDetails` and global exception handler mapping to RFC 7807 output in `src/ServiceCatalog.API/Program.cs`
-- [ ] T012 Add `CatalogDbContext` in `src/ServiceCatalog.Infrastructure/Persistence/CatalogDbContext.cs` with `DbSet` properties for `service_main_classification`, `service_details`, and all child tables listed in `specs/001-public-catalog-read/data-model.md`
-- [ ] T013 Add EF Core fluent configurations under `src/ServiceCatalog.Infrastructure/Persistence/Configurations/` mapping PostgreSQL snake_case columns to CLR properties for all catalog entities
-- [ ] T014 Implement shared visibility filter helper (published + not deleted + `is_active`) in `src/ServiceCatalog.Infrastructure/Persistence/Queries/ServiceVisibility.cs` exactly as `specs/001-public-catalog-read/research.md` documents
-- [ ] T015 Add initial EF Core migration under `src/ServiceCatalog.Infrastructure/Migrations/` aligning tables to `ServiceCatalog_Database_Schema_v3` (note intentional deviations in `plan.md` Complexity Tracking if any)
-- [ ] T016 Wire `ConnectionStrings:Catalog` in `src/ServiceCatalog.API/appsettings.json` and call `AddDbContext<CatalogDbContext>` with Npgsql in `src/ServiceCatalog.API/Program.cs`
-- [ ] T017 Add `AddInfrastructure` extension in `src/ServiceCatalog.Infrastructure/DependencyInjection.cs` registering `CatalogDbContext` and query services; invoke from `src/ServiceCatalog.API/Program.cs`
+- [X] T008 Add `IRequest`, `IRequestHandler`, `IRequestDispatcher`, and `RequestDispatcher` implementations under `src/ServiceCatalog.Application/Common/Dispatching/`
+- [X] T009 Add validation decorator (FluentValidation for requests) under `src/ServiceCatalog.Application/Common/Behaviors/` and register pipeline in `src/ServiceCatalog.Application/DependencyInjection.cs`
+- [X] T010 Configure Serilog ASP.NET Core hosting + request logging in `src/ServiceCatalog.API/Program.cs` per `plan.md`
+- [X] T011 Configure `AddProblemDetails` and global exception handler mapping to RFC 7807 output in `src/ServiceCatalog.API/Program.cs`
+- [X] T012 Add `CatalogDbContext` in `src/ServiceCatalog.Infrastructure/Persistence/CatalogDbContext.cs` with `DbSet` properties for `service_main_classification`, `service_details`, and all child tables listed in `specs/001-public-catalog-read/data-model.md`
+- [X] T013 Add EF Core fluent configurations under `src/ServiceCatalog.Infrastructure/Persistence/Configurations/` mapping PostgreSQL snake_case columns to CLR properties for all catalog entities
+- [X] T014 Implement shared visibility filter helper (published + not deleted + `is_active`) in `src/ServiceCatalog.Infrastructure/Persistence/Queries/ServiceVisibility.cs` exactly as `specs/001-public-catalog-read/research.md` documents
+- [X] T015 Add initial EF Core migration under `src/ServiceCatalog.Infrastructure/Migrations/` aligning tables to `ServiceCatalog_Database_Schema_v3` (note intentional deviations in `plan.md` Complexity Tracking if any)
+- [X] T016 Wire `ConnectionStrings:Catalog` in `src/ServiceCatalog.API/appsettings.json` and call `AddDbContext<CatalogDbContext>` with Npgsql in `src/ServiceCatalog.API/Program.cs`
+- [X] T017 Add `AddInfrastructure` extension in `src/ServiceCatalog.Infrastructure/DependencyInjection.cs` registering `CatalogDbContext` and query services; invoke from `src/ServiceCatalog.API/Program.cs`
 
 **Checkpoint**: Database update applies; empty API starts with healthy logs and Problem Details on forced errors.
 
@@ -59,14 +59,14 @@
 
 ### Tests (write first, watch fail, then implement)
 
-- [ ] T018 [P] [US1] Add failing integration tests in `tests/ServiceCatalog.API.IntegrationTests/CatalogBrowseTests.cs` covering classification listing and paged service listing visibility rules
+- [X] T018 [P] [US1] Add failing integration tests in `tests/ServiceCatalog.API.IntegrationTests/CatalogBrowseTests.cs` covering classification listing and paged service listing visibility rules
 
 ### Implementation
 
-- [ ] T019 [US1] Add `ListMainClassificationsQuery` + handler + DTOs under `src/ServiceCatalog.Application/Catalog/Queries/ListMainClassifications/`
-- [ ] T020 [US1] Add `ListPublishedServicesByMainCodeQuery`, result DTO, and FluentValidation for pagination bounds under `src/ServiceCatalog.Application/Catalog/Queries/ListPublishedServicesByMainCode/`
-- [ ] T021 [US1] Implement EF-backed handlers for T019–T020 in `src/ServiceCatalog.Infrastructure/Catalog/QueryHandlers/` using `ServiceVisibility` helper
-- [ ] T022 [US1] Add `CatalogController` with `GET /api/v1/catalog/classifications` and `GET /api/v1/catalog/classifications/{mainCode}/services` in `src/ServiceCatalog.API/Controllers/CatalogController.cs` dispatching to handlers
+- [X] T019 [US1] Add `ListMainClassificationsQuery` + handler + DTOs under `src/ServiceCatalog.Application/Catalog/Queries/ListMainClassifications/`
+- [X] T020 [US1] Add `ListPublishedServicesByMainCodeQuery`, result DTO, and FluentValidation for pagination bounds under `src/ServiceCatalog.Application/Catalog/Queries/ListPublishedServicesByMainCode/`
+- [X] T021 [US1] Implement EF-backed handlers for T019–T020 in `src/ServiceCatalog.Infrastructure/Catalog/QueryHandlers/` using `ServiceVisibility` helper
+- [X] T022 [US1] Add `CatalogController` with `GET /api/v1/catalog/classifications` and `GET /api/v1/catalog/classifications/{mainCode}/services` in `src/ServiceCatalog.API/Controllers/CatalogController.cs` dispatching to handlers
 
 **Checkpoint**: Story 1 integration tests pass independently.
 
@@ -80,13 +80,13 @@
 
 ### Tests
 
-- [ ] T023 [P] [US2] Add failing integration tests in `tests/ServiceCatalog.API.IntegrationTests/ServiceDetailTests.cs` for aggregate shape, ordering, and 404 behavior
+- [X] T023 [P] [US2] Add failing integration tests in `tests/ServiceCatalog.API.IntegrationTests/ServiceDetailTests.cs` for aggregate shape, ordering, and 404 behavior
 
 ### Implementation
 
-- [ ] T024 [US2] Add `GetPublishedServiceByIdQuery`, handler, and aggregate DTOs under `src/ServiceCatalog.Application/Catalog/Queries/GetPublishedServiceById/`
-- [ ] T025 [US2] Implement EF query/load strategy for aggregate + ordered children in `src/ServiceCatalog.Infrastructure/Catalog/QueryHandlers/GetPublishedServiceByIdHandler.cs` (or dedicated query class colocated)
-- [ ] T026 [US2] Extend `src/ServiceCatalog.API/Controllers/CatalogController.cs` with `GET /api/v1/catalog/services/{serviceId}` returning Problem Details for malformed ids and **404** for invisible or ineligible services per `data-model.md`
+- [X] T024 [US2] Add `GetPublishedServiceByIdQuery`, handler, and aggregate DTOs under `src/ServiceCatalog.Application/Catalog/Queries/GetPublishedServiceById/`
+- [X] T025 [US2] Implement EF query/load strategy for aggregate + ordered children in `src/ServiceCatalog.Infrastructure/Catalog/QueryHandlers/GetPublishedServiceByIdHandler.cs` (or dedicated query class colocated)
+- [X] T026 [US2] Extend `src/ServiceCatalog.API/Controllers/CatalogController.cs` with `GET /api/v1/catalog/services/{serviceId}` returning Problem Details for malformed ids and **404** for invisible or ineligible services per `data-model.md`
 
 **Checkpoint**: Story 2 tests pass; Story 1 tests still pass.
 
@@ -100,11 +100,11 @@
 
 ### Tests
 
-- [ ] T027 [P] [US3] Add integration tests in `tests/ServiceCatalog.API.IntegrationTests/IntegratorParityTests.cs` asserting anonymous access and identical visibility outcomes vs Story 1 seeds
+- [X] T027 [P] [US3] Add integration tests in `tests/ServiceCatalog.API.IntegrationTests/IntegratorParityTests.cs` asserting anonymous access and identical visibility outcomes vs Story 1 seeds
 
 ### Implementation
 
-- [ ] T028 [US3] Add OpenAPI generation (`AddSwaggerGen` / `MapOpenApi` + UI as chosen) in `src/ServiceCatalog.API/Program.cs` and reconcile exported document with `specs/001-public-catalog-read/contracts/openapi.yaml` (update YAML or annotations until paths/schemas match)
+- [X] T028 [US3] Add OpenAPI generation (`AddSwaggerGen` / `MapOpenApi` + UI as chosen) in `src/ServiceCatalog.API/Program.cs` and reconcile exported document with `specs/001-public-catalog-read/contracts/openapi.yaml` (update YAML or annotations until paths/schemas match)
 
 **Checkpoint**: Story 3 tests pass; OpenAPI document reflects shipped endpoints.
 
@@ -114,9 +114,9 @@
 
 **Purpose**: Docs, quickstart validation, formatting.
 
-- [ ] T029 [P] Update repository `README.md` with solution layout, PostgreSQL prerequisite, `ConnectionStrings:Catalog`, and link to `specs/001-public-catalog-read/quickstart.md`
-- [ ] T030 Execute every command in `specs/001-public-catalog-read/quickstart.md`; edit that file if paths or package names drift during implementation
-- [ ] T031 Run `dotnet format` (or repo-standard formatter) on `src/` and `tests/` and fix warnings introduced by this feature
+- [X] T029 [P] Update repository `README.md` with solution layout, PostgreSQL prerequisite, `ConnectionStrings:Catalog`, and link to `specs/001-public-catalog-read/quickstart.md`
+- [X] T030 Execute every command in `specs/001-public-catalog-read/quickstart.md`; edit that file if paths or package names drift during implementation
+- [X] T031 Run `dotnet format` (or repo-standard formatter) on `src/` and `tests/` and fix warnings introduced by this feature
 
 ---
 

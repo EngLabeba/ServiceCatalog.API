@@ -1,3 +1,11 @@
 <Solution>
-  <Project Path="ServiceCatalog.API/ServiceCatalog.API.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/ServiceCatalog.API/ServiceCatalog.API.csproj" />
+    <Project Path="src/ServiceCatalog.Application/ServiceCatalog.Application.csproj" />
+    <Project Path="src/ServiceCatalog.Domain/ServiceCatalog.Domain.csproj" />
+    <Project Path="src/ServiceCatalog.Infrastructure/ServiceCatalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ServiceCatalog.API.IntegrationTests/ServiceCatalog.API.IntegrationTests.csproj" />
+  </Folder>
 </Solution>

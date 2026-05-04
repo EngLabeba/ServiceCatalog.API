@@ -1,0 +1,344 @@
+openapi: 3.0.3
+info:
+  title: ServiceCatalog public read API
+  version: 1.0.0
+  description: >
+    Read-only catalog surface for classifications and published services (feature 001-public-catalog-read).
+servers:
+  - url: https://localhost:{port}
+    variables:
+      port:
+        default: "5001"
+tags:
+  - name: Catalog
+paths:
+  /api/v1/catalog/classifications:
+    get:
+      tags: [Catalog]
+      summary: List main classifications
+      operationId: listClassifications
+      responses:
+        "200":
+          description: Active main classifications ordered for display
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MainClassification"
+        "500":
+          description: Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /api/v1/catalog/classifications/{mainCode}/services:
+    get:
+      tags: [Catalog]
+      summary: List published services for a main classification
+      operationId: listServicesByClassification
+      parameters:
+        - name: mainCode
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[0-9]+$"
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+      responses:
+        "200":
+          description: Paged visible services
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedServiceSummary"
+        "404":
+          description: Classification not found or inactive
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "400":
+          description: Invalid pagination
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "500":
+          description: Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+  /api/v1/catalog/services/{serviceId}:
+    get:
+      tags: [Catalog]
+      summary: Get published service aggregate
+      operationId: getServiceById
+      parameters:
+        - name: serviceId
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: "^[0-9]+$"
+      responses:
+        "200":
+          description: Service with nested public collections
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceDetailAggregate"
+        "404":
+          description: Service not found or not publicly visible
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "500":
+          description: Server error
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+components:
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: pageSize
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  schemas:
+    ProblemDetails:
+      type: object
+      additionalProperties: true
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+    MainClassification:
+      type: object
+      properties:
+        code:
+          type: string
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        description:
+          type: string
+        order:
+          type: number
+        isGeneral:
+          type: boolean
+    ServiceSummary:
+      type: object
+      properties:
+        id:
+          type: string
+        mainCode:
+          type: string
+        subCode:
+          type: string
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        shortDescriptionAr:
+          type: string
+        shortDescriptionEn:
+          type: string
+        isNew:
+          type: boolean
+        orderDisplay:
+          type: number
+    PagedServiceSummary:
+      type: object
+      properties:
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        totalCount:
+          type: integer
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ServiceSummary"
+    ServiceDetailAggregate:
+      allOf:
+        - $ref: "#/components/schemas/ServiceSummary"
+        - type: object
+          properties:
+            descriptionAr:
+              type: string
+            descriptionEn:
+              type: string
+            iconUrl:
+              type: string
+            publicUrl:
+              type: string
+            entryServiceUrl:
+              type: string
+            steps:
+              type: array
+              items:
+                $ref: "#/components/schemas/ServiceStep"
+            channels:
+              type: array
+              items:
+                $ref: "#/components/schemas/DeliveryChannel"
+            requirements:
+              type: array
+              items:
+                $ref: "#/components/schemas/Requirement"
+            documents:
+              type: array
+              items:
+                $ref: "#/components/schemas/Document"
+            faqs:
+              type: array
+              items:
+                $ref: "#/components/schemas/Faq"
+            contacts:
+              type: array
+              items:
+                $ref: "#/components/schemas/Contact"
+            beneficiaries:
+              type: array
+              items:
+                $ref: "#/components/schemas/Beneficiary"
+            fees:
+              type: array
+              items:
+                $ref: "#/components/schemas/Fee"
+            slas:
+              type: array
+              items:
+                $ref: "#/components/schemas/Sla"
+    ServiceStep:
+      type: object
+      properties:
+        order:
+          type: number
+        textAr:
+          type: string
+        textEn:
+          type: string
+    DeliveryChannel:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        mapUrl:
+          type: string
+        activatedOn:
+          type: string
+          format: date-time
+    Requirement:
+      type: object
+      properties:
+        order:
+          type: number
+        textAr:
+          type: string
+        textEn:
+          type: string
+    Document:
+      type: object
+      properties:
+        order:
+          type: number
+        nameAr:
+          type: string
+        nameEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+        isMandatory:
+          type: boolean
+    Faq:
+      type: object
+      properties:
+        order:
+          type: number
+        questionAr:
+          type: string
+        questionEn:
+          type: string
+        answerAr:
+          type: string
+        answerEn:
+          type: string
+    Contact:
+      type: object
+      properties:
+        contactType:
+          type: string
+        contactValue:
+          type: string
+        displayNameAr:
+          type: string
+        displayNameEn:
+          type: string
+    Beneficiary:
+      type: object
+      properties:
+        order:
+          type: number
+        typeAr:
+          type: string
+        typeEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+    Fee:
+      type: object
+      properties:
+        order:
+          type: number
+        amount:
+          type: number
+        currency:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string
+    Sla:
+      type: object
+      properties:
+        durationValue:
+          type: number
+        durationUnitAr:
+          type: string
+        durationUnitEn:
+          type: string
+        descriptionAr:
+          type: string
+        descriptionEn:
+          type: string

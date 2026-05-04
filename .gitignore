@@ -1,0 +1,21 @@
+## Visual Studio / VS Code
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+## Build outputs
+**/bin/
+**/obj/
+**/out/
+
+## User-specific
+*.user
+*.suo
+
+## NuGet
+**/packages/
+
+## OS
+Thumbs.db
+Desktop.ini
